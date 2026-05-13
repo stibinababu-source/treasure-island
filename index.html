@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Treasure Island</title>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: #0d1b12;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      font-family: 'Crimson Pro', Georgia, serif;
+    }
+
+    .container {
+      max-width: 680px;
+      width: 100%;
+    }
+
+    .ascii-art {
+      font-family: monospace;
+      font-size: 7px;
+      line-height: 1.2;
+      color: #5DCAA5;
+      white-space: pre;
+      overflow: hidden;
+      text-align: center;
+      margin-bottom: 2rem;
+      opacity: 0.8;
+    }
+
+    .title-block {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .title-block h1 {
+      font-size: 36px;
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #EF9F27;
+      margin-bottom: 6px;
+    }
+
+    .title-block p {
+      font-size: 16px;
+      color: #7ab89a;
+      font-style: italic;
+    }
+
+    .step-indicator {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #5DCAA5;
+      margin-bottom: 0.75rem;
+    }
+
+    .story-box {
+      background: rgba(255,255,255,0.04);
+      border: 0.5px solid rgba(255,255,255,0.08);
+      border-left: 3px solid #EF9F27;
+      border-radius: 0 8px 8px 0;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.5rem;
+      font-size: 19px;
+      line-height: 1.7;
+      color: #e8dfc8;
+      min-height: 80px;
+    }
+
+    .choices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 1rem;
+    }
+
+    .choice-btn {
+      padding: 10px 24px;
+      font-family: 'Crimson Pro', Georgia, serif;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      border-radius: 8px;
+      border: 1.5px solid #BA7517;
+      background: transparent;
+      color: #EF9F27;
+      transition: background 0.15s, color 0.15s, transform 0.1s;
+    }
+
+    .choice-btn:hover {
+      background: #BA7517;
+      color: #fff;
+      transform: scale(1.03);
+    }
+
+    .choice-btn:active { transform: scale(0.97); }
+
+    .choice-btn.danger { border-color: #993535; color: #E24B4A; }
+    .choice-btn.danger:hover { background: #993535; color: #fff; }
+
+    .choice-btn.success { border-color: #3B6D11; color: #97C459; }
+    .choice-btn.success:hover { background: #3B6D11; color: #fff; }
+
+    .outcome {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .outcome.win { color: #97C459; }
+    .outcome.lose { color: #E24B4A; }
+
+    .restart-btn {
+      margin-top: 0.5rem;
+      padding: 10px 24px;
+      font-family: 'Crimson Pro', Georgia, serif;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: transparent;
+      color: #7ab89a;
+      transition: background 0.15s, color 0.15s;
+      display: none;
+    }
+
+    .restart-btn:hover {
+      background: rgba(255,255,255,0.06);
+      color: #e8dfc8;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="ascii-art">*******************************************************************************
+      |                   |                  |                     |
+_________|________________.=""_;=.______________|_____________________|_______
+|                   |  ,-"_,=""     `"=.|                  |
+|___________________|__"=._o`"-._        `"=.______________|___________________
+      |                `"=._o`"=._      _`"=._                     |
+_________|_____________________:=._o "=._."_.-="'"=.__________________|_______
+|                   |    __.--" , ; `"=._o." ,-"""-._ ".   |
+|___________________|_._"  ,. .` ` `` ,  `"-._"-._   ". '__|___________________
+      |           |o`"=._` , "` `; .". ,  "-._"-._; ;              |
+_________|___________| ;`-.o`"=._; ." ` '`."\ ` . "-._ /_______________|_______
+|                   | |o ;    `"-.o`"=._``  '` " ,__.--o;   |
+|___________________|_| ;     (#) `-.o `"=.`_.--"_o.-; ;___|___________________
+____/______/______/___|o;._    "      `".o|o_.--"    ;o;____/______/______/____
+/______/______/______/_"=._o--._        ; | ;        ; ;/______/______/______/_
+____/______/______/______/__"=._o--._   ;o|o;     _._;o;____/______/______/____
+/______/______/______/______/____"=._o._; | ;_.--"o.--"_/______/______/______/_
+____/______/______/______/______/_____"=.o|o_.--""___/______/______/______/____
+/______/______/______/______/______/______/______/______/______/______/_____ /
+*******************************************************************************</div>
+
+    <div class="title-block">
+      <h1>Treasure Island</h1>
+      <p>Your mission is to find the treasure.</p>
+    </div>
+
+    <div class="step-indicator" id="step-indicator">Chapter 1 — The Crossroads</div>
+    <div class="story-box" id="story-text"></div>
+    <div class="choices" id="choices"></div>
+    <button class="restart-btn" id="restart-btn" onclick="startGame()">↺ Play again</button>
+  </div>
+
+  <script>
+    const steps = {
+      start: {
+        chapter: "Chapter 1 — The Crossroads",
+        text: "You stand at a crossroads, the wind rustling through the palms. A worn signpost points left and right. Which path will you take?",
+        choices: [
+          { label: "Go Left", next: "lake" },
+          { label: "Go Right", next: "hole", type: "danger" }
+        ]
+      },
+      hole: {
+        chapter: "Chapter 1 — The Crossroads",
+        text: "You confidently stride right — and vanish into a hidden pit. The darkness swallows you whole.",
+        outcome: "lose", outcomeText: "💀 You fell into a hole. Game Over!"
+      },
+      lake: {
+        chapter: "Chapter 2 — The Lake",
+        text: "You arrive at a shimmering lake. An island sits in the middle, shrouded in mist. A rickety boat is tied to the dock.",
+        choices: [
+          { label: "Wait for the Boat", next: "island" },
+          { label: "Swim Across", next: "trout", type: "danger" }
+        ]
+      },
+      trout: {
+        chapter: "Chapter 2 — The Lake",
+        text: "You plunge into the water — and are immediately set upon by a furious school of trout. They are very, very angry.",
+        outcome: "lose", outcomeText: "💀 Attacked by angry trout. Game Over!"
+      },
+      island: {
+        chapter: "Chapter 3 — The Island",
+        text: "You arrive at the island unharmed. Before you stands a mysterious house with three doors — one red, one yellow, one blue. Which do you choose?",
+        choices: [
+          { label: "Red Door", next: "fire", type: "danger" },
+          { label: "Yellow Door", next: "win", type: "success" },
+          { label: "Blue Door", next: "beasts", type: "danger" }
+        ]
+      },
+      fire: {
+        chapter: "Chapter 3 — The Island",
+        text: "You swing open the red door — a roaring wall of fire engulfs you instantly.",
+        outcome: "lose", outcomeText: "🔥 Burned by fire. Game Over!"
+      },
+      beasts: {
+        chapter: "Chapter 3 — The Island",
+        text: "The blue door opens to reveal a den of ravenous beasts. They are delighted to see you.",
+        outcome: "lose", outcomeText: "🐾 Eaten by beasts. Game Over!"
+      },
+      win: {
+        chapter: "Chapter 3 — The Island",
+        text: "The yellow door swings open. Golden light pours out. There, gleaming on a pedestal, sits the treasure.",
+        outcome: "win", outcomeText: "🏆 You found the treasure. You win!"
+      }
+    };
+
+    function startGame() { showStep('start'); document.getElementById('restart-btn').style.display = 'none'; }
+
+    function showStep(key) {
+      const step = steps[key];
+      document.getElementById('step-indicator').textContent = step.chapter;
+      document.getElementById('story-text').textContent = step.text;
+      const choicesEl = document.getElementById('choices');
+      choicesEl.innerHTML = '';
+
+      if (step.outcome) {
+        const o = document.createElement('p');
+        o.className = 'outcome ' + step.outcome;
+        o.textContent = step.outcomeText;
+        choicesEl.appendChild(o);
+        document.getElementById('restart-btn').style.display = 'inline-block';
+        return;
+      }
+
+      step.choices.forEach(c => {
+        const btn = document.createElement('button');
+        btn.className = 'choice-btn' + (c.type ? ' ' + c.type : '');
+        btn.textContent = c.label;
+        btn.onclick = () => showStep(c.next);
+        choicesEl.appendChild(btn);
+      });
+    }
+
+    startGame();
+  </script>
+</body>
+</html>
